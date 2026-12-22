@@ -1,0 +1,34 @@
+using System;
+
+class Test
+{
+    static void Check(bool pass) { if (!pass) throw new Exception("Check failed"); }
+    static void Main()
+    {
+        foreach (var hz in new[]{ 60, 72, 90, 120, 144 })
+        {
+            float hp = 25;
+            for(int t=0;t<10*hz;t++) hp = Vitals.Recover(hp,100,1f/hz);
+            Check(Math.Abs(hp-35)<.01f);
+        }
+        Check(Vitals.Recover(100,200,1)==102);
+        Check(Vitals.Recover(99.8f,100,1)==100);
+        Check(Vitals.Recover(0,100,1)==0);
+        Check(Vitals.Recover(50,100,0)==50);
+        Check(Vitals.Recover(100,100,1)==100);
+        Check(Vitals.Severity(1000,100)==1);
+        Check(Vitals.Severity(0,100)==0);
+        Check(Vitals.Severity(10,100)==Vitals.Severity(20,200));
+        float volume=0, pitch=2;
+        for(int loss=0;loss<=100;loss++)
+        {
+            float s = Vitals.Severity(loss,100);
+            Check(Vitals.Gain(s)>volume && Vitals.Pitch(s)<pitch);
+            volume = Vitals.Gain(s);
+            pitch = Vitals.Pitch(s);
+            if(loss==1 || loss==10 || loss==30 || loss==100)
+                Console.WriteLine($"{loss}% loss: {volume:F2} gain, {pitch:F2} pitch");
+        }
+        Console.WriteLine("Regen and audio checks passed");
+    }
+}

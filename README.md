@@ -1,0 +1,37 @@
+# Hit Feedback & Regen
+
+A mod for the PC VR version of [RETUBED](https://github.com/TimBuckrue/RETUBED).
+You can hear how badly you were hit, and you slowly heal during a run.
+
+[Support LionManOfGod on Ko-fi](https://ko-fi.com/lionmanofgod) · [Download](https://github.com/LionManOfGod/RETUBED-HitFeedback/releases/latest) · [More of my RETUBED mods](https://github.com/LionManOfGod?tab=repositories&q=RETUBED)
+
+**Unofficial mod.** It does not include the game or its assets, and it does not use the internet.
+
+## What it changes
+
+- **Hits you can judge by ear** — Light hits sound quieter and higher. Heavy hits sound louder and deeper.
+- **Every hit is heard** — Quick follow-up hits no longer skip their hurt sound.
+- **Slow healing** — You regain 1% of your maximum health each second during a facility run. It never revives you and stops at full health.
+
+## Install
+
+1. In the RETUBED launcher, make sure BepInEx mods are turned on.
+2. Download the zip from [Releases](https://github.com/LionManOfGod/RETUBED-HitFeedback/releases/latest). Do not extract it.
+3. Close the game, add the zip through the launcher's mod list and press **Play**.
+
+To remove the mod, turn it off or delete it in the mod list.
+
+## Good to know
+
+- Made for game build v200599 and tested with RETUBED 0.2.21.
+- In [RETUBED Co-op](https://github.com/LionManOfGod/RETUBED-Coop), the host controls everyone's health, so the slow healing does nothing. The hit sounds are separate.
+- The volume and pitch balance could still use more headset feedback.
+
+## Build from source
+
+Place this folder at `ModDev/HitFeedback` inside a RETUBED installation with
+BepInEx enabled, then run `./Build.ps1` in PowerShell 7. `./Test.ps1` runs the offline checks.
+
+## License
+
+The code is available under the [MIT License](LICENSE).
