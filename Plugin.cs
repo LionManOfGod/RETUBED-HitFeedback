@@ -10,7 +10,7 @@ using Footlong.Damage;
 using HarmonyLib;
 using UnityEngine;
 
-[BepInPlugin("local.retubed.hitfeedback", "Hit Feedback & Regen", "1.0.0")]
+[BepInPlugin("local.retubed.hitfeedback", "Hit Feedback & Regen", "1.0.1")]
 [HarmonyPatch]
 public sealed class HitFeedback : BaseUnityPlugin
 {
