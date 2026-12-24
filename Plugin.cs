@@ -10,24 +10,29 @@ using Footlong.Damage;
 using HarmonyLib;
 using UnityEngine;
 
-[BepInPlugin("local.retubed.hitfeedback", "Hit Feedback & Regen", "1.0.1")]
+[BepInPlugin("local.retubed.hitfeedback", "Hit Feedback & Regen", "1.1.0")]
 [HarmonyPatch]
 public sealed class HitFeedback : BaseUnityPlugin
 {
     void Awake()
     {
+        Regeneration.Bind(Config);
         new Harmony("local.retubed.hitfeedback").PatchAll(typeof(HitFeedback).Assembly);
-        Logger.LogInfo("Hit feedback and 1% regeneration ready.");
+        Logger.LogInfo("Hit feedback and regeneration ready.");
     }
+
+    void Update() => Regeneration.Save();
+    void OnApplicationQuit() => Regeneration.Save(true);
 
     [HarmonyPostfix, HarmonyPatch(typeof(Player), "Update")]
     static void Recover(Player __instance)
     {
+        if (!Regeneration.Here) return;
         var facility = Singleton<Facility>.I;
         if (!facility || facility.State != Facility.GameState.Playing || Pause.IsPaused ||
             __instance.IsDead || __instance.IsResetting) return;
         float current = __instance.CurrentHealth;
-        float next = Vitals.Recover(current, __instance.MaxHealth, Time.deltaTime);
+        float next = Vitals.Recover(current, __instance.MaxHealth, Time.deltaTime, Regeneration.Local());
         // Passive recovery must not spam Heal events or reset fall protection.
         if (next > current) __instance.SetHealth(next);
     }

@@ -8,14 +8,15 @@ class Test
         foreach (var hz in new[]{ 60, 72, 90, 120, 144 })
         {
             float hp = 25;
-            for(int t=0;t<10*hz;t++) hp = Vitals.Recover(hp,100,1f/hz);
+            for(int t=0;t<10*hz;t++) hp = Vitals.Recover(hp,100,1f/hz,1);
             Check(Math.Abs(hp-35)<.01f);
         }
-        Check(Vitals.Recover(100,200,1)==102);
-        Check(Vitals.Recover(99.8f,100,1)==100);
-        Check(Vitals.Recover(0,100,1)==0);
-        Check(Vitals.Recover(50,100,0)==50);
-        Check(Vitals.Recover(100,100,1)==100);
+        Check(Vitals.Recover(100,200,1,1)==102);
+        Check(Vitals.Recover(99.8f,100,1,1)==100);
+        Check(Vitals.Recover(0,100,1,1)==0);
+        Check(Vitals.Recover(50,100,0,1)==50);
+        Check(Vitals.Recover(100,100,1,1)==100);
+        Check(Vitals.Recover(50,100,1,0)==50 && Vitals.Recover(50,200,1,5)==60);
         Check(Vitals.Severity(1000,100)==1);
         Check(Vitals.Severity(0,100)==0);
         Check(Vitals.Severity(10,100)==Vitals.Severity(20,200));
