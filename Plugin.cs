@@ -10,7 +10,7 @@ using Footlong.Damage;
 using HarmonyLib;
 using UnityEngine;
 
-[BepInPlugin("local.retubed.hitfeedback", "Hit Feedback & Regen", "1.1.0")]
+[BepInPlugin("local.retubed.hitfeedback", "Hit Feedback & Regen", "1.2.0")]
 [HarmonyPatch]
 public sealed class HitFeedback : BaseUnityPlugin
 {
@@ -32,7 +32,7 @@ public sealed class HitFeedback : BaseUnityPlugin
         if (!facility || facility.State != Facility.GameState.Playing || Pause.IsPaused ||
             __instance.IsDead || __instance.IsResetting) return;
         float current = __instance.CurrentHealth;
-        float next = Vitals.Recover(current, __instance.MaxHealth, Time.deltaTime, Regeneration.Local());
+        float next = Vitals.Recover(current, __instance.MaxHealth, Time.deltaTime, Regeneration.Local(), Regeneration.Limit());
         // Passive recovery must not spam Heal events or reset fall protection.
         if (next > current) __instance.SetHealth(next);
     }

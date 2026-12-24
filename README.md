@@ -11,7 +11,7 @@ You can hear how badly you were hit, and you slowly heal during a run.
 
 - **Hits you can judge by ear** — Light hits sound quieter and higher. Heavy hits sound louder and deeper.
 - **Every hit is heard** — Quick follow-up hits no longer skip their hurt sound.
-- **Slow healing** — You regain 1% of your maximum health each second during a facility run. Change that from 0 to 10% on the **Health regen** page of the game's options. It never revives you and stops at full health.
+- **Slow healing** — You regain 1% of your maximum health each second during a facility run. Healing stops at 50% of your maximum. Change the speed (0 to 10%) and the limit (5 to 100%) on the **Health regen** page of the game's options. It never revives you, and it never takes away health above the limit.
 
 ## Install
 
@@ -26,7 +26,7 @@ Turn on **Check for updates automatically** in the launcher to get new versions 
 ## Good to know
 
 - Made for game build v200599 and tested with RETUBED 0.2.21.
-- In [RETUBED Co-op](https://github.com/LionManOfGod/RETUBED-Coop), the host's setting heals everybody, and only the host needs this mod for that. It takes co-op 0.10.0 or later. The hit sounds are each player's own.
+- In [RETUBED Co-op](https://github.com/LionManOfGod/RETUBED-Coop), the host's setting heals everybody, and only the host needs this mod for that. It takes co-op 0.10.0 or later, and 0.13.0 or later for the limit. The hit sounds are each player's own.
 - The volume and pitch balance could still use more headset feedback.
 
 ## Build from source

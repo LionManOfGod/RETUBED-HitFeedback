@@ -1,8 +1,8 @@
 {
   "name": "Hit_Feedback_Regen",
-  "version_number": "1.1.0",
+  "version_number": "1.2.0",
   "website_url": "https://github.com/LionManOfGod/RETUBED-HitFeedback",
-  "description": "Hurt sounds get louder and deeper the harder you are hit, and you slowly regain health at a rate you choose.",
+  "description": "Hurt sounds get louder and deeper the harder you are hit, and you slowly regain health at a rate and up to a limit you choose.",
   "dependencies": [],
   "github": "LionManOfGod/RETUBED-HitFeedback"
 }

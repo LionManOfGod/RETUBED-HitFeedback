@@ -17,6 +17,8 @@ class Test
         Check(Vitals.Recover(50,100,0,1)==50);
         Check(Vitals.Recover(100,100,1,1)==100);
         Check(Vitals.Recover(50,100,1,0)==50 && Vitals.Recover(50,200,1,5)==60);
+        Check(Vitals.Recover(49.5f,100,1,1,50)==50 && Vitals.Recover(50,100,1,1,50)==50 && Vitals.Recover(80,100,1,1,50)==80);
+        Check(Vitals.Recover(10,200,1,1,50)==12 && Vitals.Recover(99.5f,200,1,1,50)==100 && Vitals.Recover(5,100,1,1,0)==5);
         Check(Vitals.Severity(1000,100)==1);
         Check(Vitals.Severity(0,100)==0);
         Check(Vitals.Severity(10,100)==Vitals.Severity(20,200));

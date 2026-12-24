@@ -2,10 +2,12 @@ using System;
 
 internal static class Vitals
 {
-    internal static float Recover(float health, float max, float seconds, float percent)
+    internal static float Recover(float health, float max, float seconds, float percent, float limit = 100)
     {
-        if (!(health > 0 && health < max && seconds > 0 && percent > 0)) return health;
-        return Math.Min(max, health + max * percent / 100 * seconds);
+        // Health above the limit, from a medkit for example, stays as it is.
+        float most = max * Math.Min(100, limit) / 100;
+        if (!(health > 0 && health < most && seconds > 0 && percent > 0)) return health;
+        return Math.Min(most, health + max * percent / 100 * seconds);
     }
 
     // Give small hits audible separation while keeping even lethal hits bounded.
