@@ -13,6 +13,10 @@ You can hear how badly you were hit, and you slowly heal during a run.
 - **Every hit is heard** — Quick follow-up hits no longer skip their hurt sound.
 - **Slow healing** — You regain 1% of your maximum health each second during a facility run. Healing stops at 50% of your maximum. Change the speed (0 to 10%) and the limit (5 to 100%) on the **Health regen** page of the game's options. It never revives you, and it never takes away health above the limit.
 
+## Turn it off
+
+The first switch on the **Health regen** page turns the whole mod off or on. It works right away.
+
 ## Install
 
 1. In the RETUBED launcher, make sure BepInEx mods are turned on.

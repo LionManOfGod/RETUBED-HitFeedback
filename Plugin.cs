@@ -10,7 +10,7 @@ using Footlong.Damage;
 using HarmonyLib;
 using UnityEngine;
 
-[BepInPlugin("local.retubed.hitfeedback", "Hit Feedback & Regen", "1.2.0")]
+[BepInPlugin("local.retubed.hitfeedback", "Hit Feedback & Regen", "1.3.0")]
 [HarmonyPatch]
 public sealed class HitFeedback : BaseUnityPlugin
 {
@@ -51,12 +51,16 @@ public sealed class HitFeedback : BaseUnityPlugin
     static IPlayingSound PlayHit(Audio audio, EventReference sound, Transform location,
         Player player, float before)
     {
+        if (!Regeneration.On) return audio.PlaySound(sound, location);
         var parameters = new HitSound {
             Transform = location,
             severity = Vitals.Severity(before - player.CurrentHealth, player.MaxHealth)
         };
         return audio.PlaySound(sound, parameters);
     }
+
+    // Every hit is heard, however soon after the last one. The game waits a moment.
+    static bool Waiting(bool timer) => timer && !Regeneration.On;
 
     // Each damage path plays its own cue. Keep the original damage checks,
     // spatial transform and armor event. Store pre-hit HP locally for nested hits.
@@ -80,7 +84,7 @@ public sealed class HitFeedback : BaseUnityPlugin
                 Debug.LogWarning("Hit Feedback: unfamiliar sound path, preserving original audio.");
                 return code;
             }
-            // Consume only hurt-audio timer checks. Invincibility and other
+            // Change only hurt-audio timer checks. Invincibility and other
             // gameplay timers keep their original branches.
             for (int n = 0; n + 2 < code.Count; ++n)
             {
@@ -92,8 +96,7 @@ public sealed class HitFeedback : BaseUnityPlugin
                     convert.ReturnType != typeof(bool)) continue;
                 var branch = code[n+2];
                 if (branch.opcode != OpCodes.Brtrue && branch.opcode != OpCodes.Brtrue_S) continue;
-                branch.opcode = OpCodes.Pop;
-                branch.operand = null;
+                code.Insert(n + 2, new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(HitFeedback), nameof(Waiting))));
             }
             var before = generator.DeclareLocal(typeof(float));
             code.InsertRange(0, new[] {

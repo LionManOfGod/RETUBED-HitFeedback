@@ -1,5 +1,10 @@
 # Changes
 
+## 1.3.0
+
+- New switch at the top of the **Health regen** page. Off gives the game's own hurt sounds and no healing. It is on by default and works without a restart.
+
+
 ## 1.2.0
 
 - Healing now stops at half of your maximum health. The new **Regenerate up to** slider on the **Health regen** page changes that, from 5 to 100%. Health you get from items is never taken away.

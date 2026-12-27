@@ -15,13 +15,15 @@ internal static class Regeneration
     // RETUBED Co-op sets this. While it answers true, the co-op host heals
     // everybody at the host's own setting and this mod leaves health alone.
     internal static Func<bool> Shared = null;
-    internal static float Local() => percent == null ? Initial : percent.Value;
+    internal static float Local() => !On ? 0 : percent == null ? Initial : percent.Value;
     // The share of full health where the healing stops.
     internal static float Limit() => limit == null ? Half : limit.Value;
     internal static bool Here => Shared == null || !Shared();
 
     static ConfigFile file;
     static ConfigEntry<int> percent, limit;
+    static ConfigEntry<bool> power;
+    internal static bool On => power == null || power.Value;
     static Slider slider, limitSlider;
     static float saveAt;
 
@@ -29,6 +31,7 @@ internal static class Regeneration
     {
         file = config;
         file.SaveOnConfigSet = false;
+        power = file.Bind("General", "On", true, "Off gives the game's own hurt sounds and no healing.");
         percent = file.Bind("Regeneration", "Percent per second", Initial, new ConfigDescription(
             "How much of your full health you regain each second during a facility run. 0 turns it off. In co-op the host's setting counts for everybody.",
             new AcceptableValueRange<int>(0, Most)));
@@ -43,6 +46,9 @@ internal static class Regeneration
     {
         if (page.PortTabs.ContainsKey(Page)) return;
         page.PortAddPage(Page, Name);
+        var row = page.PortAddRow(Page, page.PortTogglePrefab);
+        row.SetValues("Hit Feedback & Regen", "Off", "On", () => power.Value ? 1 : 0);
+        row.OnChange.AddListener(v => { power.Value = v; saveAt = Time.unscaledTime + .5f; });
         slider = Row(page, "Health per second (%), 0 = off", 0, Most, percent);
         limitSlider = Row(page, "Regenerate up to (%)", Least, 100, limit);
         var reset = page.PortAddRow(Page, page.PortSettingButtonPrefab);
