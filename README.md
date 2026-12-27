@@ -11,7 +11,7 @@ You can hear how badly you were hit, and you slowly heal during a run.
 
 - **Hits you can judge by ear** — Light hits sound quieter and higher. Heavy hits sound louder and deeper.
 - **Every hit is heard** — Quick follow-up hits no longer skip their hurt sound.
-- **Slow healing** — You regain 1% of your maximum health each second during a facility run. Healing stops at 50% of your maximum. Change the speed (0 to 10%) and the limit (5 to 100%) on the **Health regen** page of the game's options. It never revives you, and it never takes away health above the limit.
+- **Slow healing** — You regain 1% of your maximum health each second during a facility run. Healing stops at 20% of your maximum. Change the speed (0 to 10%) and the limit (5 to 100%) on the **Health regen** page of the game's options. It never revives you, and it never takes away health above the limit.
 
 ## Turn it off
 

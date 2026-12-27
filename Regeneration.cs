@@ -9,7 +9,7 @@ using ConfigPage = Footlong.VendOS.ConfiguR.ConfiguR;
 // How fast players recover, with its own page in the game's options.
 internal static class Regeneration
 {
-    internal const int Most = 10, Initial = 1, Least = 5, Half = 50;
+    internal const int Most = 10, Initial = 1, Least = 5, Half = 20;
     const string Page = "local.retubed.hitfeedback", Name = "Health regen";
 
     // RETUBED Co-op sets this. While it answers true, the co-op host heals

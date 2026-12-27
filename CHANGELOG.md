@@ -1,5 +1,9 @@
 # Changes
 
+## 1.3.1
+
+- **Healing stops at 20%** of your full health unless you change it. It was 50%. A limit already saved in your settings stays.
+
 ## 1.3.0
 
 - New switch at the top of the **Health regen** page. Off gives the game's own hurt sounds and no healing. It is on by default and works without a restart.
